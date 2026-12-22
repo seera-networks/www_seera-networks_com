@@ -105,16 +105,20 @@
   .svg-sub { font: 400 11px var(--sans); fill: var(--muted); }
   .hx .route { fill: none; stroke-linecap: round; transition: opacity .6s, stroke .6s; }
   .hx .relay-route { stroke: #7F929F; stroke-width: 2; stroke-dasharray: 5 5; }
-  .hx .direct-route { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 210; stroke-dashoffset: 210; transition: stroke-dashoffset 1s ease-out; }
-  .hx[data-phase="punch"] .direct-route, .hx[data-phase="direct"] .direct-route { stroke-dashoffset: 0; }
+  .hx .direct-route { stroke: var(--accent); stroke-width: 3; stroke-dasharray: 110; stroke-dashoffset: 110; transition: stroke-dashoffset .7s ease-out; }
+  .hx:not([data-phase="relay"]) .direct-route { stroke-dashoffset: 0; }
   .hx[data-phase="direct"] .relay-route { opacity: .35; }
   .hx .relay-glow { fill: var(--accent); opacity: .0; transition: opacity .6s; }
   .hx[data-phase="relay"] .relay-glow { opacity: .18; animation: hx-breathe 1.6s ease-in-out infinite; }
   @keyframes hx-breathe { 50% { opacity: .32; } }
-  .hx .nat-wall { stroke: #F0A58C; stroke-width: 3; stroke-dasharray: 2 6; stroke-linecap: round; }
-  .hx .nat-label { font: 700 10px var(--sans); fill: #F0A58C; letter-spacing: .08em; }
-  .hx .spark { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-  .hx[data-phase="punch"] .spark { animation: hx-spark .9s ease-out; }
+  /* Each end sits in its own private network; the NAT tag on its edge turns teal once opened. */
+  .hx .zone { fill: rgba(240, 165, 140, .06); stroke: rgba(240, 165, 140, .5); stroke-width: 1.2; }
+  .hx .zone-label { font: 400 10px var(--sans); fill: #C98A74; }
+  .hx .nat-tag rect { fill: #F0A58C; transition: fill .5s; }
+  .hx .nat-tag text { font: 700 9px var(--sans); fill: #0F1A24; letter-spacing: .06em; }
+  .hx:not([data-phase="relay"]) .nat-tag rect { fill: var(--accent); }
+  .hx .spark, .hx .meet { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .hx[data-phase="punch"] .spark, .hx[data-phase="meet"] .meet { animation: hx-spark .9s ease-out; }
   @keyframes hx-spark { 0% { opacity: 1; transform: scale(.2); } 100% { opacity: 0; transform: scale(2.6); } }
   .hx .pkt { fill: var(--accent); filter: drop-shadow(0 0 4px rgba(82,160,149,.9)); }
   .hx .pkt.ka { fill: #AFBEC9; filter: none; }
@@ -434,19 +438,30 @@
       </div>
 
       <figure class="diagram" style="margin:0">
-        <svg class="hx" id="hx" data-phase="direct" viewBox="0 0 440 250" role="img" aria-label="A session starts through a relay, punches through the NAT, then moves to a direct peer-to-peer path while the relay stays as a backup">
+        <svg class="hx" id="hx" data-phase="direct" viewBox="0 0 440 250" role="img" aria-label="Each end sits in its own private network behind a NAT. A session starts through a relay, both sides open their NAT at the same moment, then the session moves to a direct peer-to-peer path while the relay stays as a backup">
+          <rect class="zone" x="6" y="136" width="144" height="108" rx="14"/>
+          <rect class="zone" x="290" y="136" width="144" height="108" rx="14"/>
+          <text class="zone-label" x="78" y="238" text-anchor="middle" lang="en">private network</text>
+          <text class="zone-label" x="78" y="238" text-anchor="middle" lang="ja">プライベートネットワーク</text>
+          <text class="zone-label" x="362" y="238" text-anchor="middle" lang="en">private network</text>
+          <text class="zone-label" x="362" y="238" text-anchor="middle" lang="ja">プライベートネットワーク</text>
           <circle class="relay-glow" cx="220" cy="43" r="56"/>
           <path id="hx-relay" class="route relay-route" d="M70 160 C 90 100, 140 60, 170 46 L 270 46 C 300 60, 350 100, 370 160"/>
-          <path id="hx-direct" class="route direct-route" d="M120 192 L 320 192"/>
+          <!-- Both ends open their own NAT at once: two halves grow toward the middle and meet. -->
+          <path id="hx-direct" d="M120 192 L 320 192" fill="none" stroke="none"/>
+          <path class="route direct-route" d="M120 192 L 220 192"/>
+          <path class="route direct-route" d="M320 192 L 220 192"/>
           <g id="hx-pkts"></g>
           <rect x="160" y="16" width="120" height="54" rx="10" fill="#0F1A24" stroke="#2A3B48"/>
           <text class="svg-label" x="220" y="40" text-anchor="middle" lang="en">Relay</text>
           <text class="svg-label" x="220" y="40" text-anchor="middle" lang="ja">リレー</text>
           <text class="svg-sub" x="220" y="58" text-anchor="middle">US West · Tokyo</text>
 
-          <line class="nat-wall" x1="304" y1="146" x2="304" y2="236"/>
-          <text class="nat-label" x="304" y="246" text-anchor="middle">NAT</text>
-          <circle class="spark" cx="304" cy="192" r="8"/>
+          <g class="nat-tag"><rect x="133" y="184" width="34" height="16" rx="8"/><text x="150" y="195.5" text-anchor="middle">NAT</text></g>
+          <g class="nat-tag"><rect x="273" y="184" width="34" height="16" rx="8"/><text x="290" y="195.5" text-anchor="middle">NAT</text></g>
+          <circle class="spark" cx="150" cy="192" r="10"/>
+          <circle class="spark" cx="290" cy="192" r="10"/>
+          <circle class="meet" cx="220" cy="192" r="9"/>
 
           <rect x="20" y="160" width="100" height="62" rx="10" fill="#17242F" stroke="#52A095"/>
           <text class="svg-label" x="70" y="186" text-anchor="middle" lang="en">You / agent</text>
@@ -2419,7 +2434,7 @@ QuicTestProbePath(
     renderDiagrams();
   }
 
-  /* Home hero: relay -> punch through NAT -> direct, looping while visible. */
+  /* Home hero: relay -> both ends punch their NAT and meet -> direct, looping while visible. */
   (function heroAnimation() {
     const svg = document.getElementById('hx');
     if (!svg) return;
@@ -2450,12 +2465,12 @@ QuicTestProbePath(
       raf = 0;
       if (!visible) return;
       const t = (now - t0) % CYCLE, tick = Math.floor(t / 100);
-      setPhase(t < 4600 ? 'relay' : t < 5600 ? 'punch' : 'direct');
+      setPhase(t < 4600 ? 'relay' : t < 5300 ? 'punch' : t < 6000 ? 'meet' : 'direct');
       if (tick !== last) {
         last = tick;
         if (t > 300 && t < 4400 && tick % 5 === 0) spawn(relay, relayLen, 1700, tick % 10 === 5);
-        if (t > 5600 && t < 10400 && tick % 3 === 0) spawn(direct, directLen, 650, tick % 6 === 3);
-        if (t > 6000 && t < 10400 && tick % 16 === 0) spawn(relay, relayLen, 2200, false, 'ka');
+        if (t > 6000 && t < 10400 && tick % 3 === 0) spawn(direct, directLen, 650, tick % 6 === 3);
+        if (t > 6400 && t < 10400 && tick % 16 === 0) spawn(relay, relayLen, 2200, false, 'ka');
       }
       pkts = pkts.filter((p) => {
         const k = (now - p.born) / p.dur;
