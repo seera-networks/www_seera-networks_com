@@ -56,7 +56,6 @@ footer .bar{justify-content:flex-start;gap:20px}
 <h2>What we delete</h2>
 <ul>
 <li><strong>Your account:</strong> email address, name and profile picture, and your user ID, including the copy held by our sign-in provider, Auth0.</li>
-<li><strong>Every device registered to your account:</strong> device IDs, public keys and device names.</li>
 <li><strong>Pairings:</strong> the access you gave other devices to reach yours.</li>
 </ul>
 
@@ -64,7 +63,7 @@ footer .bar{justify-content:flex-start;gap:20px}
 <div class="tbl"><table>
 <tr><th>Data</th><th>Kept for</th><th>Why</th></tr>
 <tr><td>Connection logs: IP addresses, connection times, traffic volume</td><td>Up to 3 years from when they were recorded, then deleted</td><td>To investigate faults and keep the service secure</td></tr>
-<tr><td>Records of which automated job registered which device</td><td>Up to 3 years from when they were recorded, then deleted</td><td>Security</td></tr>
+<tr><td>Device registrations: each device's public key, ID and name, who registered it, when it was registered and issued tokens, and when and why it was disabled; for a device an automated job registered, which key admitted it, the identity the job presented and its label</td><td>Kept without a set period. Closing your account, or removing a device, disables the device but does not delete its registration</td><td>So that a disabled device's key cannot be registered and used again, and so that if a key leaks or is misused we can find out which device was registered, when and by whom</td></tr>
 <tr><td>Anything the law requires us to keep</td><td>As long as the law requires</td><td>Legal obligations</td></tr>
 </table></div>
 <p>Video and the traffic you send through ISEKAI are never stored, so there is nothing to delete.</p>
@@ -73,7 +72,7 @@ footer .bar{justify-content:flex-start;gap:20px}
 <p>Signing out of an app deletes its sign-in tokens from that device. Uninstalling the app deletes its device key, pairings and settings. This data stays on your device and is never sent to us.</p>
 
 <h2>Deleting only some data</h2>
-<p>To remove one device without closing your account, write to the same address from your sign-in email and tell us which device. We follow the same confirmation steps.</p>
+<p>To remove one device without closing your account, write to the same address from your sign-in email and tell us which device. We follow the same confirmation steps. The device is disabled; its registration is kept, as above.</p>
 
 <p>More detail is in section 9 of our <a href="/privacy/#en">privacy policy</a>.</p>
 </section>
@@ -93,7 +92,6 @@ footer .bar{justify-content:flex-start;gap:20px}
 <h2>削除するデータ</h2>
 <ul>
 <li><strong>アカウント:</strong> メールアドレス、氏名とプロフィール画像、ユーザー ID（サインインを提供する Auth0 が保持するものを含みます）。</li>
-<li><strong>アカウントに登録されたすべてのデバイス:</strong> デバイス ID、公開鍵、デバイス名。</li>
 <li><strong>ペアリング:</strong> ほかのデバイスに許可したアクセス。</li>
 </ul>
 
@@ -101,7 +99,7 @@ footer .bar{justify-content:flex-start;gap:20px}
 <div class="tbl"><table>
 <tr><th>データ</th><th>保持期間</th><th>理由</th></tr>
 <tr><td>接続記録: IP アドレス、接続日時、通信量</td><td>記録から最長 3 年、その後削除</td><td>障害調査とサービスの安全確保のため</td></tr>
-<tr><td>どの自動ジョブがどのデバイスを登録したかの記録</td><td>記録から最長 3 年、その後削除</td><td>安全確保のため</td></tr>
+<tr><td>デバイスの登録情報: 公開鍵、デバイス ID、デバイス名、登録した利用者、登録・トークン発行の日時、無効にした日時と理由。自動ジョブが登録したデバイスでは、登録を許可した鍵、ジョブが提示した識別情報、ジョブが付したラベル</td><td>期間を定めず保存します。退会しても、デバイスを削除しても、デバイスは無効になりますが登録情報は削除しません</td><td>無効にしたデバイスの鍵が再び登録されて使われることを防ぎ、鍵の漏えいや不正利用があった場合に、どのデバイスが、いつ、誰によって登録されていたかを確認できるようにするため</td></tr>
 <tr><td>法令で保存が義務付けられているもの</td><td>法令が定める期間</td><td>法令上の義務</td></tr>
 </table></div>
 <p>映像や ISEKAI を通して送られる通信の内容は保存していないため、削除の対象となるデータはありません。</p>
@@ -110,7 +108,7 @@ footer .bar{justify-content:flex-start;gap:20px}
 <p>アプリでサインアウトすると、その端末からサインイン情報（トークン）が削除されます。アプリをアンインストールすると、デバイスの鍵、ペアリング、設定が削除されます。これらは端末内にのみ保存され、当社には送信されません。</p>
 
 <h2>一部のデータだけを削除する</h2>
-<p>アカウントを残したまま特定のデバイスだけを削除したい場合は、サインインに使っているメールアドレスから同じ宛先に、対象のデバイスをお知らせください。同じ手順で確認します。</p>
+<p>アカウントを残したまま特定のデバイスだけを削除したい場合は、サインインに使っているメールアドレスから同じ宛先に、対象のデバイスをお知らせください。同じ手順で確認します。デバイスは無効になり、登録情報は上記のとおり保存します。</p>
 
 <p>詳しくは<a href="/privacy/#ja">プライバシーポリシー</a>の第 9 条をご覧ください。</p>
 </section>
